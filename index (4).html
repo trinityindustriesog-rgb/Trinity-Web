@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trinity Industries | Creative technology studio</title>
+    <meta
+      name="description"
+      content="Trinity Industries combines filmmaking, VFX, CGI, <mark>branding and software</mark> development."
+    />
+    <meta property="og:title" content="Trinity Industries" />
+    <meta name="theme-color" content="#0a1628" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes letter {
+  0% {
+    opacity: 0;
+    translate: 0 0.6em;
+    rotate: 12deg;
+    filter: blur(14px);
+  }
+}
+@keyframes up {
+  0% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    translate: 0-120%;
+  }
+}
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes twinkle {
+  50% {
+    translate: 0-30px;
+    opacity: 0.1;
+  }
+}
+@keyframes shine {
+  60%,
+  to {
+    translate: 100%0;
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0-10px;
+    rotate: 6deg;
+  }
+}
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 0#ffc800aa;
+  }
+  to {
+    box-shadow: 0 0 0 28px #ffc80000;
+  }
+}
+@keyframes press {
+  35% {
+    transform: scale(0.92);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ring {
+  to {
+    inset: -14px;
+    opacity: 0;
+  }
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --bg: #0a1628;
+  --char: #12233f;
+  --silver: #ffc800;
+  --grey: #a9b6cc;
+}
+body,
+html {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--bg);
+  font:
+    300 1rem/1.7 Archivo,
+    sans-serif;
+  background:
+    radial-gradient(40rem 40rem at 10% 20%, #2f5fb055, transparent 70%),
+    radial-gradient(35rem 35rem at 90% 55%, #ffc80022, transparent 70%),
+    radial-gradient(40rem 40rem at 30% 90%, #2f5fb044, transparent 70%), var(--bg);
+  background: radial-gradient(120% 70%at 50% -10%, #1d3a6e 0, #10234600 70%), #070f1f;
+  background-attachment: fixed;
+  color: #fff;
+}
+body.lock {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+  margin-bottom: 1.5rem;
+  max-width: 22ch;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+p {
+  color: var(--grey);
+  color: #c3cde0;
+}
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+section {
+  margin: auto;
+}
+header,
+nav {
+  display: flex;
+}
+header {
+  position: fixed;
+  top: 1rem;
+  left: 4vw;
+  right: 4vw;
+  z-index: 10;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1.4rem;
+  border-radius: 60px;
+  background: #0a1628cc;
+  backdrop-filter: blur(14px);
+  animation: drop 0.8s 2.3s backwards;
+}
+header img {
+  display: block;
+  width: 76px;
+}
+nav {
+  gap: 1.8rem;
+  font-size: 0.9rem;
+}
+nav a {
+  color: var(--grey);
+  border-bottom: 1px solid transparent;
+}
+nav a.active,
+nav a:hover {
+  color: #fff;
+  border-color: #fff;
+  border-color: var(--silver);
+}
+#menu {
+  display: none;
+}
+.btn,
+button {
+  border-radius: 40px;
+}
+button {
+  font: inherit;
+  border: 1px solid #ffffff40;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+}
+.btn {
+  display: inline-block;
+  background: var(--silver);
+  color: #0a1628;
+  border: 1px solid var(--silver);
+  padding: 0.85rem 1.8rem;
+  font-weight: 600;
+}
+.ghost,
+button {
+  background: 0 0;
+  color: #fff;
+}
+h1 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-top: 2rem;
+}
+.big {
+  line-height: 1.25;
+  color: var(--silver);
+  max-width: 28ch;
+}
+.svc,
+.svc ul {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+}
+.svc ul {
+  list-style: none;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.5rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.svc li {
+  border-bottom: 1px solid #ffffff1f;
+  transition: padding 0.3s;
+  padding: 0.8rem 0;
+}
+.svc li:focus,
+.svc li:hover {
+  padding-left: 1.2rem;
+}
+.svc h4 {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-size: 1.25rem;
+}
+#preview {
+  position: sticky;
+  top: 7rem;
+  background: var(--char);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+#preview i {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  border: 1px solid var(--silver);
+  transition: 0.7s;
+  animation: turn 16s linear infinite;
+}
+#preview i:nth-child(2) {
+  width: 40%;
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+#preview i:nth-child(3) {
+  width: 25%;
+  animation-duration: 7s;
+  background: linear-gradient(135deg, #fff, #333);
+}
+#preview[data-m="1"] i {
+  border-radius: 50%;
+  border-left-color: transparent;
+}
+#preview[data-m="2"] i {
+  aspect-ratio: 16/9;
+  width: 80%;
+}
+#preview[data-m="2"] i:nth-child(2) {
+  width: 60%;
+}
+#preview[data-m="3"] i {
+  aspect-ratio: 5/1;
+  border-radius: 60px;
+}
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+[aria-pressed="true"] {
+  background: #fff;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+.card {
+  grid-column: span 7;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+}
+.card:nth-child(even) {
+  grid-column: span 5;
+}
+.card:only-child {
+  grid-column: 1/-1;
+}
+.card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  transition: 0.6s;
+}
+.card:focus video,
+.card:hover video {
+  transform: scale(1.02);
+}
+dialog {
+  margin: auto;
+  width: min(900px, 94vw);
+  max-height: 90vh;
+  background: var(--char);
+  color: #fff;
+  padding: 2rem;
+}
+dialog::backdrop {
+  background: #000d;
+  cursor: pointer;
+}
+dialog img,
+dialog video {
+  width: 100%;
+  display: block;
+  margin: 1rem 0;
+}
+dialog h3 {
+  margin-top: 1.5rem;
+}
+ol {
+  list-style: none;
+  counter-reset: s;
+}
+ol li {
+  counter-increment: s;
+  grid-template-columns: 6rem 1fr 1fr;
+  gap: 1rem;
+  border-top: 1px solid #ffffff26;
+}
+ol li::before {
+  content: "0" counter(s);
+  color: var(--silver);
+  font-size: 2rem;
+  font-weight: 800;
+}
+form,
+label,
+ol li {
+  display: grid;
+}
+form {
+  gap: 1.2rem;
+  max-width: 760px;
+}
+fieldset {
+  border: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+label {
+  gap: 0.3rem;
+}
+input:not([type="range"]),
+textarea {
+  font: inherit;
+  color: #fff;
+  background: 0 0;
+  border: 0;
+  border-bottom: 1px solid #ffffff4d;
+  padding: 0.7rem 0;
+}
+[aria-invalid="true"] {
+  border-color: #ff8a80 !important;
+}
+#status.error {
+  color: #ff8a80;
+}
+#status.ok {
+  color: #a5d6a7;
+}
+footer {
+  border-top: 1px solid #ffffff1a;
+  color: var(--grey);
+  padding: 2rem 6vw;
+  padding-bottom: 5.5rem;
+}
+.js .reveal {
+  opacity: 0;
+  translate: 0 40px;
+  clip-path: inset(0 0 30%0);
+  transition: 1s;
+}
+.js .reveal.show {
+  opacity: 1;
+  translate: 0 0;
+  clip-path: inset(-10%);
+}
+#cursor {
+  display: none;
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 40;
+  mix-blend-mode: difference;
+}
+@media (pointer: fine) {
+  #cursor {
+    display: block;
+    left: -50px;
+    top: 0;
+  }
+}
+@media (max-width: 860px) {
+  #menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #12233f;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+  nav.open {
+    display: flex;
+  }
+  section {
+    padding: 5rem 6vw;
+  }
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .svc {
+    grid-template-columns: 1fr;
+  }
+  #preview {
+    position: sticky;
+    order: -1;
+    top: 5rem;
+    height: 22vh;
+    z-index: 1;
+  }
+  .card,
+  .card:nth-child(even) {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  ol li {
+    grid-template-columns: 3rem 1fr;
+  }
+  ol p {
+    grid-column: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+section {
+  padding: 4rem 6vw;
+  max-width: 1200px;
+}
+.big {
+  margin-top: 2.5rem;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+}
+.svc {
+  gap: 2.5rem;
+}
+#preview {
+  height: 55vh;
+  border-radius: 20px;
+}
+.card,
+.card:only-child {
+  max-width: 780px;
+}
+.card:nth-child(even) {
+  margin-top: 2rem;
+}
+#home,
+ol li {
+  align-items: center;
+}
+ol li {
+  padding: 1.1rem 0;
+  font-size: 1.1rem;
+}
+.brand span,
+.card:hover h3 {
+  color: var(--silver);
+}
+[aria-pressed="true"] {
+  background: var(--silver);
+  color: #0a1628;
+  border-color: var(--silver);
+}
+#home {
+  position: relative;
+  min-height: 82svh;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding-top: 6rem;
+  isolation: isolate;
+  overflow: hidden;
+}
+.brand {
+  font-size: 15vw;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.9;
+  color: #fff;
+}
+.brand span {
+  display: inline-block;
+  color: #fff;
+  animation: letter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.11s + 0.2s) backwards;
+}
+.sub {
+  color: var(--silver);
+  letter-spacing: 0.9em;
+  margin-right: -0.9em;
+  font-size: clamp(0.8rem, 2vw, 1.3rem);
+  animation: up 0.8s 1.2s backwards;
+}
+#home h1 {
+  animation: up 0.8s 1.6s backwards;
+}
+#home h1 + p {
+  max-width: 48ch;
+  animation: up 0.8s 1.85s backwards;
+}
+.actions {
+  justify-content: center;
+  animation: up 0.8s 2.1s backwards;
+}
+.halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #1b3560, transparent 65%);
+}
+.halo i {
+  grid-area: 1/1;
+  width: min(80vmin, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: #ffc800aa;
+  animation:
+    turn 14s linear infinite,
+    fade 2s 1s backwards;
+}
+.halo i:last-child {
+  width: min(105vmin, 940px);
+  animation:
+    turn 22s linear infinite reverse,
+    fade 2s 1.4s backwards;
+}
+.mix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.triad {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  margin: auto;
+}
+.triad button {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 1.2rem;
+  background: #ffffff0a;
+  transition: 0.4s;
+}
+.triad button:nth-child(1) {
+  left: 21%;
+  top: 0;
+  padding-bottom: 22%;
+}
+.triad button:nth-child(2) {
+  left: 0;
+  bottom: 4%;
+  padding: 14% 22%0 0;
+}
+.triad button:nth-child(3) {
+  right: 0;
+  bottom: 4%;
+  padding: 14%0 0 22%;
+}
+.triad button[aria-pressed="true"] {
+  background: #ffc80040;
+  color: #fff;
+}
+.result {
+  background: var(--char);
+  padding: 2rem;
+  min-height: 15rem;
+}
+.result h3 {
+  font-size: 1.8rem;
+  color: var(--silver);
+  margin-bottom: 0.6rem;
+}
+.result p {
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 860px) {
+  section {
+    padding: 3rem 6vw;
+  }
+  .mix,
+  .svc,
+  .svc ul {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    font-size: 17vw;
+  }
+  #preview {
+    height: 20vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--silver);
+  transform-origin: left;
+  z-index: 50;
+}
+.bands {
+  overflow: hidden;
+  padding: 1.5rem 0;
+}
+.bands div:first-child span {
+  padding-block: 0.7rem;
+}
+.bands div {
+  display: flex;
+  width: max-content;
+  animation: run 45s linear infinite;
+}
+.bands div:first-child {
+  background: var(--silver);
+  color: #0a1628;
+}
+.bands div:last-child {
+  animation-direction: reverse;
+  color: #ffffff40;
+}
+.bands span {
+  font-weight: 800;
+  font-size: 1.5rem;
+  padding: 0.5rem 1.2rem;
+  white-space: nowrap;
+}
+.bands span::after {
+  content: "✦";
+  margin-left: 2.4rem;
+}
+.w,
+.w b {
+  display: inline-block;
+}
+.w {
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+}
+.w b {
+  translate: 0 120%;
+  transition: translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.09s);
+}
+h2.go .w b {
+  translate: 0 0;
+}
+#process ol::before,
+.star,
+main h2::after {
+  background: var(--silver);
+}
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  z-index: -1;
+  animation: twinkle 6s ease-in-out infinite;
+}
+.spark {
+  position: fixed;
+  margin: -0.6em;
+  color: var(--silver);
+  pointer-events: none;
+  z-index: 60;
+  font-style: normal;
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #fff9 50%, transparent 65%);
+  translate: -100%0;
+  animation: shine 3.5s ease-in-out infinite;
+}
+#process ol {
+  position: relative;
+  padding-left: 1.5rem;
+}
+#process ol::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform-origin: top;
+  scale: 1 var(--fill, 0);
+}
+main h2 {
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  font-weight: 800;
+  color: #fff;
+}
+main h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 6px;
+  margin-top: 0.8rem;
+  border-radius: 6px;
+}
+mark {
+  background: linear-gradient(transparent 62%, #ffc80055 62%);
+  color: #fff;
+  font-weight: 600;
+}
+.cols {
+  border: 0;
+  padding: 0;
+  gap: 1rem;
+}
+.cols > div {
+  background: var(--char);
+  border-radius: 14px;
+  padding: 1.4rem;
+}
+.cols h3,
+.svc h3,
+ol h3 {
+  color: var(--silver);
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.svc h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+legend {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.btn,
+button {
+  --bx: 50%;
+  --by: 50%;
+  transition:
+    transform 0.2s,
+    box-shadow 0.3s,
+    letter-spacing 0.3s,
+    background-size 0.5s,
+    color 0.3s,
+    border-color 0.3s;
+}
+#close,
+#filters button,
+#menu,
+.btn,
+.chips button {
+  background-image: radial-gradient(circle at var(--bx) var(--by), #fff 0 50%, transparent 51%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 0 0;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+.btn::before {
+  content: "→";
+  order: 2;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  translate: -10px 0;
+  transition: 0.3s;
+}
+#close:hover,
+#filters button:hover,
+#menu:hover,
+.btn:focus-visible,
+.btn:hover,
+.chips button:hover {
+  background-size: 300% 300%;
+  color: #0a1628;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 0 4px #ffc80040,
+    0 10px 30px #ffc80055;
+  border-color: var(--silver);
+}
+.btn:focus-visible::before,
+.btn:hover::before {
+  width: 1.5em;
+  opacity: 1;
+  translate: 0 0;
+  text-align: right;
+}
+.btn:active,
+button:active {
+  scale: 0.94;
+}
+@media (max-width: 860px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+#wa {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+  z-index: 30;
+  background: #25d366;
+  color: #0a1628;
+  font-weight: 600;
+  padding: 0.75rem 1.3rem;
+  border-radius: 40px;
+  box-shadow: 0 6px 24px #0008;
+}
+.triad img {
+  position: absolute;
+  left: 50%;
+  top: 53.5%;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    scale 0.5s;
+  z-index: 2;
+  width: 25%;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 3%;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--silver);
+  scale: 0.3;
+  rotate: -90deg;
+  transition:
+    opacity 0.4s,
+    scale 0.6s cubic-bezier(0.2, 1.6, 0.4, 1),
+    rotate 0.6s;
+}
+.triad:not(:has(button[aria-pressed="false"])) img {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+  animation: glow 2.4s ease-out 0.6s infinite;
+}
+.triad button {
+  border: 2px solid #ffffff33;
+  background: 0 0;
+}
+.triad button:hover {
+  border-color: var(--silver);
+  scale: 1.04;
+}
+.triad button[aria-pressed="true"] {
+  background: #ffc8002b;
+  border-color: var(--silver);
+  box-shadow: none;
+}
+#form,
+.cols > div,
+.result,
+dialog,
+header {
+  background: linear-gradient(135deg, #ffffff1a, #ffffff08);
+  border: 1px solid #ffffff2e;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0#ffffff26,
+    0 12px 40px #0005;
+}
+.cols > div {
+  border-top: 4px solid var(--silver);
+}
+#form,
+.result {
+  border-radius: 20px;
+}
+#form {
+  padding: 2rem;
+}
+header {
+  background-color: #070f1fcc;
+}
+dialog {
+  background-color: #12233fd9;
+}
+@media (max-width: 860px) {
+  #form {
+    padding: 1.25rem;
+  }
+}
+:root {
+  color-scheme: dark;
+}
+.halo {
+  background: radial-gradient(circle at 50% 45%, #ffc8001a, transparent 60%);
+}
+header img {
+  border-radius: 30px;
+  padding: 4px 8px;
+  box-sizing: content-box;
+}
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-bottom: 1rem;
+}
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  overflow-wrap: anywhere;
+  position: relative;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #ffffff33;
+  border-radius: 40px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.contacts img {
+  flex: none;
+}
+.contacts a:focus-visible,
+.contacts a:hover {
+  transform: translateY(-3px);
+  border-color: var(--silver);
+}
+.contacts a.go {
+  animation: press 0.6s ease;
+}
+.contacts a.go img {
+  animation: spin 0.6s ease;
+}
+.contacts a.go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--silver);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: ring 0.6s ease-out forwards;
+}
+html:has(#project[open]) {
+  overflow: hidden;
+}
+#close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 2;
+  background-color: #12233f;
+  cursor: pointer;
+}
+</style>
+  </head>
+  <body>
+    <div id="cursor" aria-hidden="true"></div>
+    <header>
+      <a href="#home"><img src="logo.png" alt="Trinity Industries home" /></a>
+      <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a
+        ><a href="#work">Selected works</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section id="home">
+        <div class="halo" aria-hidden="true"><i></i><i></i></div>
+        <p class="brand" aria-label="Trinity">
+          <span style="--i: 0">T</span><span style="--i: 1">R</span><span style="--i: 2">I</span
+          ><span style="--i: 3">N</span><span style="--i: 4">I</span><span style="--i: 5">T</span
+          ><span style="--i: 6">Y</span>
+        </p>
+        <p class="sub">INDUSTRIES</p>
+        <h1>We Create Beyond Imagination.</h1>
+        <p>
+          A creative technology studio where <mark>film, visual effects</mark>,
+          <mark>branding and software</mark> are made together.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#work">Explore our work</a
+          ><a class="btn ghost" href="#contact">Start a project</a>
+        </div>
+      </section>
+      <section id="about">
+        <h2>Story and system, from one studio.</h2>
+        <div class="cols">
+          <div>
+            <h3>Who we are</h3>
+            <p>Trinity Industries is a creative technology studio.</p>
+          </div>
+          <div>
+            <h3>What we create</h3>
+            <p>Films, effects, 3D, brand identities, websites and software.</p>
+          </div>
+          <div>
+            <h3>Our approach</h3>
+            <p><mark>We settle the idea first</mark>, then choose the craft and code that serve it.</p>
+          </div>
+          <div>
+            <h3>Our vision</h3>
+            <p>Work where the picture and the technology are <mark>designed as one</mark>.</p>
+          </div>
+        </div>
+        <p class="big">
+          <mark>Creativity gives technology a reason to be seen.</mark> Technology gives creativity new things
+          to do.
+        </p>
+      </section>
+      <section id="mix">
+        <h2>Three crafts. Mix your own.</h2>
+        <p>Tap the circles to combine them and see what we can make for you.</p>
+        <div class="mix">
+          <div class="triad">
+            <button data-k="F" aria-pressed="true">Film</button>
+            <button data-k="D" aria-pressed="false">Design</button>
+            <button data-k="C" aria-pressed="false">Code</button>
+            <img src="emblem.png" alt="" />
+          </div>
+          <div class="result" aria-live="polite">
+            <h3 id="mixTitle"></h3>
+            <p id="mixText"></p>
+            <a class="btn" id="mixGo" href="#contact">Start this project</a>
+          </div>
+        </div>
+      </section>
+      <section id="services">
+        <h2>Services</h2>
+        <div class="svc">
+          <div>
+            <h3>Creative division</h3>
+            <ul>
+              <li tabindex="0" data-m="0">
+                <h4>Visual effects</h4>
+                <p>Compositing, tracking and clean-up.</p>
+              </li>
+              <li tabindex="0" data-m="1">
+                <h4>CGI and 3D</h4>
+                <p>Modelling, rendering and animation.</p>
+              </li>
+              <li tabindex="0" data-m="2">
+                <h4>Video editing</h4>
+                <p>Story, pacing, colour and sound.</p>
+              </li>
+              <li tabindex="0" data-m="3">
+                <h4>Motion graphics</h4>
+                <p>Type and shapes that explain.</p>
+              </li>
+              <li tabindex="0" data-m="1">
+                <h4>Logo animation</h4>
+                <p>A signature entrance for your mark.</p>
+              </li>
+              <li tabindex="0" data-m="2">
+                <h4>Film production</h4>
+                <p>Concept through to final cut.</p>
+              </li>
+              <li tabindex="0" data-m="3">
+                <h4>Brand promotion</h4>
+                <p>Campaign films and social content.</p>
+              </li>
+            </ul>
+            <h3>Technology division</h3>
+            <ul>
+              <li tabindex="0" data-m="2">
+                <h4>Web development</h4>
+                <p>Responsive sites for every screen.</p>
+              </li>
+              <li tabindex="0" data-m="0">
+                <h4>Software development</h4>
+                <p>Tools shaped around your work.</p>
+              </li>
+              <li tabindex="0" data-m="3">
+                <h4>Full-stack solutions</h4>
+                <p>Interface, server and database.</p>
+              </li>
+              <li tabindex="0" data-m="1">
+                <h4>Creative technology</h4>
+                <p>Visuals that respond to people.</p>
+              </li>
+              <li tabindex="0" data-m="0">
+                <h4>Research and innovation</h4>
+                <p>Prototypes that test new ideas.</p>
+              </li>
+            </ul>
+          </div>
+          <div id="preview" data-m="0" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+      <section id="work">
+        <h2>Selected works</h2>
+        <div id="filters"></div>
+        <div id="grid"></div>
+      </section>
+      <dialog id="project" aria-label="Project details"></dialog>
+      <section id="process">
+        <h2>Process</h2>
+        <ol>
+          <li>
+            <h3>Discover</h3>
+            <p>Understand the idea, requirements and objectives.</p>
+          </li>
+          <li>
+            <h3>Design</h3>
+            <p>Develop the creative direction and concept.</p>
+          </li>
+          <li>
+            <h3>Create</h3>
+            <p>Build, produce and develop the project.</p>
+          </li>
+          <li>
+            <h3>Refine</h3>
+            <p>Review, improve and finalize.</p>
+          </li>
+          <li>
+            <h3>Deliver</h3>
+            <p>Deliver the completed creative or technical solution.</p>
+          </li>
+        </ol>
+      </section>
+      <section id="contact">
+        <h2>Start a project</h2>
+        <p style="margin-bottom: 1.5rem">
+          Prefer to chat?
+          <a href="https://wa.me/94750860475" target="_blank" rel="noopener" style="color: var(--silver)"
+            >Message us on WhatsApp</a
+          >
+        </p>
+        <form id="form" novalidate>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="chips">
+              <button type="button" aria-pressed="false">Visual effects</button
+              ><button type="button" aria-pressed="false">CGI and 3D</button
+              ><button type="button" aria-pressed="false">Video editing</button
+              ><button type="button" aria-pressed="false">Motion graphics</button
+              ><button type="button" aria-pressed="false">Logo animation</button
+              ><button type="button" aria-pressed="false">Film production</button
+              ><button type="button" aria-pressed="false">Brand promotion</button
+              ><button type="button" aria-pressed="false">Web development</button
+              ><button type="button" aria-pressed="false">Software development</button
+              ><button type="button" aria-pressed="false">Full-stack solutions</button
+              ><button type="button" aria-pressed="false">Creative technology</button
+              ><button type="button" aria-pressed="false">Research and innovation</button>
+            </div>
+          </fieldset>
+          <p id="picked" role="status">No services selected.</p>
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>About your project<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn">Send inquiry</button>
+          <p id="status" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <a
+      id="wa"
+      href="https://wa.me/94750860475"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat with us on WhatsApp"
+      >WhatsApp</a
+    >
+    <footer>
+      <div class="contacts">
+        <a href="https://wa.me/94750860475" target="_blank" rel="noopener"
+          ><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjVkMzY2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+V2hhdHNBcHA8L3RpdGxlPjxwYXRoIGQ9Ik0xNy40NzIgMTQuMzgyYy0uMjk3LS4xNDktMS43NTgtLjg2Ny0yLjAzLS45NjctLjI3My0uMDk5LS40NzEtLjE0OC0uNjcuMTUtLjE5Ny4yOTctLjc2Ny45NjYtLjk0IDEuMTY0LS4xNzMuMTk5LS4zNDcuMjIzLS42NDQuMDc1LS4yOTctLjE1LTEuMjU1LS40NjMtMi4zOS0xLjQ3NS0uODgzLS43ODgtMS40OC0xLjc2MS0xLjY1My0yLjA1OS0uMTczLS4yOTctLjAxOC0uNDU4LjEzLS42MDYuMTM0LS4xMzMuMjk4LS4zNDcuNDQ2LS41Mi4xNDktLjE3NC4xOTgtLjI5OC4yOTgtLjQ5Ny4wOTktLjE5OC4wNS0uMzcxLS4wMjUtLjUyLS4wNzUtLjE0OS0uNjY5LTEuNjEyLS45MTYtMi4yMDctLjI0Mi0uNTc5LS40ODctLjUtLjY2OS0uNTEtLjE3My0uMDA4LS4zNzEtLjAxLS41Ny0uMDEtLjE5OCAwLS41Mi4wNzQtLjc5Mi4zNzItLjI3Mi4yOTctMS4wNCAxLjAxNi0xLjA0IDIuNDc5IDAgMS40NjIgMS4wNjUgMi44NzUgMS4yMTMgMy4wNzQuMTQ5LjE5OCAyLjA5NiAzLjIgNS4wNzcgNC40ODcuNzA5LjMwNiAxLjI2Mi40ODkgMS42OTQuNjI1LjcxMi4yMjcgMS4zNi4xOTUgMS44NzEuMTE4LjU3MS0uMDg1IDEuNzU4LS43MTkgMi4wMDYtMS40MTMuMjQ4LS42OTQuMjQ4LTEuMjg5LjE3My0xLjQxMy0uMDc0LS4xMjQtLjI3Mi0uMTk4LS41Ny0uMzQ3bS01LjQyMSA3LjQwM2gtLjAwNGE5Ljg3IDkuODcgMCAwMS01LjAzMS0xLjM3OGwtLjM2MS0uMjE0LTMuNzQxLjk4Mi45OTgtMy42NDgtLjIzNS0uMzc0YTkuODYgOS44NiAwIDAxLTEuNTEtNS4yNmMuMDAxLTUuNDUgNC40MzYtOS44ODQgOS44ODgtOS44ODQgMi42NCAwIDUuMTIyIDEuMDMgNi45ODggMi44OThhOS44MjUgOS44MjUgMCAwMTIuODkzIDYuOTk0Yy0uMDAzIDUuNDUtNC40MzcgOS44ODQtOS44ODUgOS44ODRtOC40MTMtMTguMjk3QTExLjgxNSAxMS44MTUgMCAwMDEyLjA1IDBDNS40OTUgMCAuMTYgNS4zMzUuMTU3IDExLjg5MmMwIDIuMDk2LjU0NyA0LjE0MiAxLjU4OCA1Ljk0NUwuMDU3IDI0bDYuMzA1LTEuNjU0YTExLjg4MiAxMS44ODIgMCAwMDUuNjgzIDEuNDQ4aC4wMDVjNi41NTQgMCAxMS44OS01LjMzNSAxMS44OTMtMTEuODkzYTExLjgyMSAxMS44MjEgMCAwMC0zLjQ4LTguNDEzWiIvPjwvc3ZnPg==" alt="" width="22" height="22" /><span>WhatsApp</span></a
+        >
+        <a href="mailto:trinityindustriesog@gmail.com"
+          ><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZWE0MzM1IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R21haWw8L3RpdGxlPjxwYXRoIGQ9Ik0yNCA1LjQ1N3YxMy45MDljMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZoLTMuODE5VjExLjczTDEyIDE2LjY0bC02LjU0NS00LjkxdjkuMjczSDEuNjM2QTEuNjM2IDEuNjM2IDAgMCAxIDAgMTkuMzY2VjUuNDU3YzAtMi4wMjMgMi4zMDktMy4xNzggMy45MjctMS45NjRMNS40NTUgNC42NCAxMiA5LjU0OGw2LjU0NS00LjkxIDEuNTI4LTEuMTQ1QzIxLjY5IDIuMjggMjQgMy40MzQgMjQgNS40NTd6Ii8+PC9zdmc+" alt="" width="22" height="22" /><span
+            >trinityindustriesog@gmail.com</span
+          ></a
+        >
+      </div>
+      © <span id="year"></span> Trinity Industries
+      <p id="going" role="status" style="min-height: 1.7em"></p>
+    </footer>
+    <script>
+window.ASSETS = {
+  video: "intro.mp4",
+  poster: "poster.jpg",
+  s2: "s2.jpg",
+  s5: "s5.jpg",
+  s8: "s8.jpg",
+};
+// ===== SETTINGS: EmailJS keys and contact email =====
+const CONFIG = {
+  serviceId: "service_vqywv82",
+  templateId: "template_nipj98j",
+  publicKey: "Qfnc6AyJxjrgz8XV0",
+  email: "trinityindustriesog@gmail.com",
+};
+
+// ===== PROJECTS: add real work here =====
+const A = window.ASSETS;
+const PROJECTS = [
+  {
+    id: "trinity-identity",
+    title: "Trinity identity intro",
+    category: "Logo animation",
+    video: A.video,
+    poster: A.poster,
+    sections: {
+      Introduction: "The animated opening for our own brand.",
+      "Production process":
+        "The T is drawn in light, the arc and star join it, the mark turns in 3D, then the lettering assembles.",
+      "Creative brief": "",
+      "Tools and technologies": "", // empty sections stay hidden
+    },
+    images: [A.s2, A.s5, A.s8],
+  },
+];
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Navigation
+const menu = $("#menu"),
+  nav = $("#nav");
+const setMenu = (o) => {
+  nav.classList.toggle("open", o);
+  menu.setAttribute("aria-expanded", o);
+};
+menu.onclick = () => setMenu(!nav.classList.contains("open"));
+$$("#nav a").forEach((a) => (a.onclick = () => setMenu(false)));
+const spy = new IntersectionObserver(
+  (list) =>
+    list.forEach((e) => {
+      if (e.isIntersecting)
+        $$("#nav a").forEach((a) => a.classList.toggle("active", a.hash === "#" + e.target.id));
+    }),
+  { rootMargin: "-45% 0px -50% 0px" },
+);
+$$("main section").forEach((s) => spy.observe(s));
+
+// Service previews
+$$(".svc li").forEach(
+  (li) => (li.onpointerenter = li.onfocus = li.onclick = () => ($("#preview").dataset.m = li.dataset.m)),
+);
+
+// Portfolio, filters and project pages (each has its own #link)
+const grid = $("#grid"),
+  dlg = $("#project");
+function show(cat) {
+  grid.innerHTML = PROJECTS.filter((p) => cat === "All" || p.category === cat)
+    .map(
+      (p) =>
+        `<button class="card" data-id="${p.id}"><video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none"></video><h3>${p.title}</h3><p>${p.category}</p></button>`,
+    )
+    .join("");
+  $$(".card").forEach((c) => {
+    const v = c.querySelector("video");
+    c.onpointerenter = c.onfocus = () => v.play().catch(() => {});
+    c.onpointerleave = c.onblur = () => v.pause();
+    c.onclick = () => (location.hash = "project-" + c.dataset.id);
+  });
+  $$("#filters button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === cat));
+}
+["All", ...new Set(PROJECTS.map((p) => p.category))].forEach((c) => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.onclick = () => show(c);
+  $("#filters").append(b);
+});
+show("All");
+function route() {
+  const p = PROJECTS.find((x) => location.hash === "#project-" + x.id);
+  if (!p) {
+    if (dlg.open) dlg.close();
+    return;
+  }
+  dlg.innerHTML =
+    `<button id="close">Close</button><h2>${p.title}</h2><p>${p.category}</p>` +
+    Object.entries(p.sections)
+      .filter((s) => s[1])
+      .map(([t, x]) => `<h3>${t}</h3><p>${x}</p>`)
+      .join("") +
+    `<h3>Final result</h3><video src="${p.video}" poster="${p.poster}" controls playsinline></video>` +
+    p.images.map((i) => `<img src="${i}" alt="Still from ${p.title}" loading="lazy">`).join("");
+  $("#close").onclick = () => dlg.close();
+  if (!dlg.open) dlg.showModal();
+}
+const outside = (e) => {
+  const r = dlg.getBoundingClientRect();
+  return (
+    e.target === dlg &&
+    (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+  );
+};
+let downOutside = false;
+dlg.addEventListener("pointerdown", (e) => (downOutside = outside(e)));
+dlg.addEventListener("click", (e) => {
+  if (downOutside && outside(e)) dlg.close();
+});
+dlg.onclose = () => {
+  dlg.innerHTML = "";
+  history.replaceState(null, "", "#work");
+};
+addEventListener("hashchange", route);
+route();
+
+// Craft mixer
+const MIX = {
+  F: [
+    "Film and VFX",
+    "Shot, edited and finished with effects that belong in the frame.",
+    ["Film production", "Video editing", "Visual effects"],
+  ],
+  D: [
+    "Brand and motion",
+    "A logo that moves and campaign graphics that match it.",
+    ["Logo animation", "Motion graphics"],
+  ],
+  C: [
+    "Software",
+    "Websites and tools built around how you work.",
+    ["Web development", "Software development"],
+  ],
+  FD: [
+    "Launch campaign",
+    "A promo film with matching motion identity.",
+    ["Brand promotion", "Video editing", "Motion graphics"],
+  ],
+  FC: [
+    "Video-led website",
+    "Footage and code designed together for a site people watch.",
+    ["Video editing", "Web development"],
+  ],
+  DC: [
+    "Digital identity",
+    "Brand, interface and animation as one system.",
+    ["Logo animation", "Full-stack solutions"],
+  ],
+  FDC: [
+    "The full Trinity",
+    "Film, brand and software from one team, start to finish.",
+    ["Film production", "Brand promotion", "Full-stack solutions"],
+  ],
+  "": ["Pick a craft", "Tap any circle to begin.", []],
+};
+const circles = $$(".triad button");
+const picked = () =>
+  MIX[
+    circles
+      .filter((c) => c.getAttribute("aria-pressed") === "true")
+      .map((c) => c.dataset.k)
+      .join("")
+  ];
+function paintMix() {
+  [$("#mixTitle").textContent, $("#mixText").textContent] = picked();
+}
+circles.forEach(
+  (c) =>
+    (c.onclick = () => {
+      c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true");
+      paintMix();
+    }),
+);
+paintMix();
+$("#mixGo").onclick = () =>
+  $$(".chips button").forEach((b) => {
+    if (picked()[2].includes(b.textContent) && b.getAttribute("aria-pressed") !== "true") b.click();
+  });
+
+// Reveals, parallax, cursor, magnetic buttons
+if (!calm) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver((l) =>
+    l.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("show");
+        io.unobserve(e.target);
+      }
+    }),
+  );
+  $$("h2, .big, .cols > div, ol li, #grid").forEach((el) => {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+  addEventListener(
+    "pointermove",
+    (e) => ($("#cursor").style.transform = `translate(${e.clientX + 50}px, ${e.clientY}px)`),
+  );
+  $$(".btn").forEach((b) => {
+    b.onpointermove = (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.x - r.width / 2) * 0.2}px, ${(e.clientY - r.y - r.height / 2) * 0.3}px)`;
+    };
+    b.onpointerleave = () => (b.style.transform = "");
+  });
+}
+
+// Inquiry form
+const chips = $$(".chips button");
+const chosen = () => chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.textContent);
+chips.forEach(
+  (c) =>
+    (c.onclick = () => {
+      c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true");
+      $("#picked").textContent = chosen().length
+        ? "Selected: " + chosen().join(", ")
+        : "No services selected.";
+    }),
+);
+const form = $("#form"),
+  status = $("#status");
+const say = (text, type) => {
+  status.textContent = text;
+  status.className = type;
+};
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const fields = $$("#form input, #form textarea");
+  fields.forEach((f) => f.setAttribute("aria-invalid", !f.value.trim() || !f.validity.valid));
+  const bad = fields.find((f) => f.getAttribute("aria-invalid") === "true");
+  if (bad) {
+    bad.focus();
+    return say("Enter your name, a valid email and a short description.", "error");
+  }
+  if (!chosen().length) return say("Select at least one service.", "error");
+  const data = { ...Object.fromEntries(new FormData(form)), services: chosen().join(", ") };
+  const button = form.querySelector(".btn");
+  button.disabled = true;
+  say("Sending…", "");
+  try {
+    const r = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: CONFIG.serviceId,
+        template_id: CONFIG.templateId,
+        user_id: CONFIG.publicKey,
+        template_params: { ...data, from_name: data.name, from_email: data.email, reply_to: data.email },
+      }),
+    });
+    if (!r.ok) throw new Error(await r.text());
+    form.reset();
+    chips.forEach((c) => c.setAttribute("aria-pressed", false));
+    $("#picked").textContent = "No services selected.";
+    say("Inquiry sent. We will reply by email.", "ok");
+  } catch (err) {
+    console.error(err);
+    say("The inquiry did not send. Please email " + CONFIG.email, "error");
+  } finally {
+    button.disabled = false;
+  }
+};
+$("#year").textContent = new Date().getFullYear();
+
+// ===== Extra motion =====
+if (!calm) {
+  // Scrolling service bands, moving in opposite directions
+  const words = $$(".svc h4")
+    .map((h) => `<span>${h.textContent}</span>`)
+    .join("");
+  $("#home").insertAdjacentHTML(
+    "afterend",
+    `<div class="bands" aria-hidden="true"><div>${words}${words}</div><div>${words}${words}</div></div>`,
+  );
+
+  // Scroll progress line and timeline fill
+  const bar = document.body.appendChild(Object.assign(document.createElement("div"), { id: "bar" }));
+  const list = $("#process ol");
+  const onScroll = () => {
+    bar.style.scale = `${scrollY / Math.max(1, document.body.scrollHeight - innerHeight)} 1`;
+    const r = list.getBoundingClientRect();
+    list.style.setProperty("--fill", Math.max(0, Math.min(1, (innerHeight * 0.75 - r.top) / r.height)));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // A different entrance for each kind of content
+  const enter = (selector, from) => {
+    const io = new IntersectionObserver((entries) =>
+      entries
+        .filter((e) => e.isIntersecting)
+        .forEach((e, i) => {
+          const el = e.target;
+          io.unobserve(el);
+          el.style.opacity = "";
+          el.animate([{ opacity: 0, ...from }, {}], {
+            duration: 800,
+            delay: i * 90,
+            easing: "cubic-bezier(.2,.8,.2,1)",
+            fill: "backwards",
+          });
+        }),
+    );
+    $$(selector).forEach((el) => {
+      el.style.opacity = 0;
+      io.observe(el);
+    });
+  };
+  enter(".svc li", { translate: "-60px 0" });
+  enter(".triad button", { scale: "0.2", rotate: "-90deg" });
+  enter(".result, #preview", { transform: "perspective(900px) rotateY(35deg)" });
+  enter(".chips button", { scale: "0.4", translate: "0 20px" });
+  enter("form label, form .btn", { translate: "60px 0" });
+
+  // Headings rise word by word
+  $$("main h2").forEach((h) => {
+    h.classList.remove("reveal");
+    h.setAttribute("aria-label", h.textContent);
+    h.innerHTML = h.textContent
+      .split(" ")
+      .map((w, i) => `<span class="w" aria-hidden="true"><b style="--i:${i}">${w}</b></span>`)
+      .join(" ");
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        h.classList.add("go");
+        io.disconnect();
+      }
+    });
+    io.observe(h);
+  });
+
+  // 3D tilt
+  $$(".card, .result").forEach((el) => {
+    el.onpointermove = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `perspective(800px) rotateY(${((e.clientX - r.x) / r.width - 0.5) * 10}deg) rotateX(${(0.5 - (e.clientY - r.y) / r.height) * 10}deg)`;
+    };
+    el.onpointerleave = () => (el.style.transform = "");
+  });
+
+  // Gold sparks on every click or tap
+  addEventListener("pointerdown", (e) => {
+    for (let i = 0; i < 8; i++) {
+      const s = document.body.appendChild(document.createElement("i"));
+      s.className = "spark";
+      s.textContent = "✦";
+      s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
+      const a = (i / 8) * Math.PI * 2;
+      s.animate(
+        [{}, { translate: `${Math.cos(a) * 60}px ${Math.sin(a) * 60}px`, opacity: 0, rotate: "180deg" }],
+        700,
+      ).onfinish = () => s.remove();
+    }
+  });
+
+  // Floating stars in the hero
+  for (let i = 0; i < 22; i++) {
+    const s = $("#home").appendChild(document.createElement("i"));
+    s.className = "star";
+    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:-${Math.random() * 6}s`;
+  }
+}
+
+// Button fill grows from where the cursor enters
+$$("button, .btn").forEach((b) =>
+  b.addEventListener("pointerenter", (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--bx", e.clientX - r.left + "px");
+    b.style.setProperty("--by", e.clientY - r.top + "px");
+  }),
+);
+
+document.querySelectorAll(".contacts a").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    e.preventDefault();
+    if (a.classList.contains("go")) return;
+    const mail = a.protocol === "mailto:",
+      note = document.getElementById("going");
+    a.classList.add("go");
+    note.textContent = mail ? "Opening your email app…" : "Opening WhatsApp…";
+    setTimeout(() => {
+      if (mail) location.href = a.href;
+      else {
+        const w = window.open(a.href, "_blank");
+        if (w) w.opener = null;
+        else location.href = a.href;
+      }
+      a.classList.remove("go");
+      note.textContent = "";
+    }, 600);
+  }),
+);
+</script>
+  </body>
+</html>

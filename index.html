@@ -1142,34 +1142,20 @@ main h2::after { display: none; }
     
 
     <style>
+      .brand span {
+  font-weight: 300;
+  cursor: default;
+  transition: font-weight 0.25s, color 0.25s;
+}
+.brand span:hover {
+  font-weight: 800;
+  color: var(--silver);
+}
   .brand span {
     transition: translate 0.15s, scale 0.15s, color 0.15s;
   }
 </style>
-<script>
-  (() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const hero = document.querySelector("#home");
-    const letters = [...document.querySelectorAll(".brand span")];
-    const RADIUS = 220; // how far the effect reaches, in px
 
-    hero.addEventListener("pointermove", (e) => {
-      const box = hero.getBoundingClientRect();
-      letters.forEach((l) => {
-        const x = box.left + l.offsetLeft + l.offsetWidth / 2;
-        const y = box.top + l.offsetTop + l.offsetHeight / 2;
-        const near = Math.max(0, 1 - Math.hypot(e.clientX - x, e.clientY - y) / RADIUS);
-        l.style.translate = `0 ${-24 * near}px`;
-        l.style.scale = 1 + 0.18 * near;
-        l.style.color = `color-mix(in srgb, #ffc800 ${near * 100}%, #fff)`;
-      });
-    });
-
-    hero.addEventListener("pointerleave", () =>
-      letters.forEach((l) => (l.style.translate = l.style.scale = l.style.color = ""))
-    );
-  })();
-</script>
   </head>
   
   <body>

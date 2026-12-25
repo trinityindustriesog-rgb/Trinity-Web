@@ -1063,8 +1063,115 @@ html:has(#project[open]) {
   background-color: #12233f;
   cursor: pointer;
 }
+      /* Trinity: clean platform style. Load AFTER the main <style> block. */
+
+:root { --line: #ffffff24; }
+
+/* Flat background with a fine grid */
+body {
+  background:
+    linear-gradient(#ffffff09 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) 0 0 / 48px 48px,
+    #081120;
+  background-attachment: fixed;
+}
+
+/* Quieter header and hero */
+header { border-radius: 12px; box-shadow: none; }
+.halo { background: radial-gradient(60% 50% at 50% 100%, #ffc8002e, transparent 70%); }
+.halo i { opacity: 0.45; }
+#home { border-bottom: 1px solid var(--line); }
+
+/* Squarer buttons and chips */
+.btn, button, nav.open, .contacts a, #wa { border-radius: 8px; }
+.btn::after { display: none; } /* removes the looping shine */
+
+/* Simpler headings */
+main h2 { font-weight: 700; }
+main h2::after { display: none; }
+
+/* About: one bordered grid */
+.cols {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cols > div {
+  background: #0d1a30;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.cols > div:last-child { border-right: 0; }
+
+/* Services: feature tiles */
+.svc ul { gap: 0.75rem; }
+.svc li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  background: #0d1a30;
+  transition: border-color 0.2s;
+}
+.svc li:hover, .svc li:focus { padding-left: 1rem; border-color: var(--silver); }
+
+/* Panels */
+#preview, .result, #form, dialog {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* Closing contact section as a framed call to action */
+#contact {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--silver);
+  border-radius: 12px;
+  margin-bottom: 4rem;
+  background: #0b172b;
+}
+
+@media (max-width: 860px) {
+  .cols > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cols > div:last-child { border-bottom: 0; }
+  #contact { margin-inline: 3vw; }
+}
 </style>
+    
+
+    <style>
+  .brand span {
+    transition: translate 0.15s, scale 0.15s, color 0.15s;
+  }
+</style>
+<script>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hero = document.querySelector("#home");
+    const letters = [...document.querySelectorAll(".brand span")];
+    const RADIUS = 220; // how far the effect reaches, in px
+
+    hero.addEventListener("pointermove", (e) => {
+      const box = hero.getBoundingClientRect();
+      letters.forEach((l) => {
+        const x = box.left + l.offsetLeft + l.offsetWidth / 2;
+        const y = box.top + l.offsetTop + l.offsetHeight / 2;
+        const near = Math.max(0, 1 - Math.hypot(e.clientX - x, e.clientY - y) / RADIUS);
+        l.style.translate = `0 ${-24 * near}px`;
+        l.style.scale = 1 + 0.18 * near;
+        l.style.color = `color-mix(in srgb, #ffc800 ${near * 100}%, #fff)`;
+      });
+    });
+
+    hero.addEventListener("pointerleave", () =>
+      letters.forEach((l) => (l.style.translate = l.style.scale = l.style.color = ""))
+    );
+  })();
+</script>
   </head>
+  
   <body>
     <div id="cursor" aria-hidden="true"></div>
     <header>
